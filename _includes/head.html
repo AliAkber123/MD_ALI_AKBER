@@ -24,6 +24,6 @@
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 {% if page.url == '/' %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ site.url | jsonify }},"image":{{ '/images/profile.jpg' | absolute_url | jsonify }},"jobTitle":"Ph.D. Student and Graduate Research Assistant","affiliation":{"@type":"CollegeOrUniversity","name":"Oakland University","url":"https://www.oakland.edu/"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ahsanullah University of Science and Technology","url":"https://www.aust.edu/"},"sameAs":[{{ site.author.googlescholar | jsonify }},{{ site.author.researchgate | jsonify }},{{ site.author.linkedin | jsonify }},{{ site.author.github | jsonify }}]}
+{"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ site.url | jsonify }},"image":{{ '/images/profile.jpg' | absolute_url | jsonify }},"jobTitle":"Ph.D. Student and Graduate Research Assistant","affiliation":{"@type":"CollegeOrUniversity","name":"Oakland University","url":"https://www.oakland.edu/"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ahsanullah University of Science and Technology","url":"https://www.aust.edu/"},"sameAs":[{{ site.author.googlescholar | jsonify }},{{ site.author.linkedin | jsonify }},{{ site.author.github | jsonify }}]}
 </script>
 {% endif %}
