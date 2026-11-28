@@ -1,0 +1,32 @@
+<footer class="footer">
+<div class="wrap">
+<div class="footer__grid">
+<address class="footer__col">
+<h2 class="footer__h"><i class="i i-map-marker-alt" aria-hidden="true"></i>Address</h2>
+<p>{% for line in site.contact.address %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
+</address>
+<div class="footer__col">
+<h2 class="footer__h"><i class="i i-phone" aria-hidden="true"></i>Phone</h2>
+<ul>{% for p in site.contact.phones %}<li><a href="tel:{{ p.tel }}">{{ p.display }}</a> <span class="muted">({{ p.label }})</span></li>{% endfor %}</ul>
+</div>
+<div class="footer__col">
+<h2 class="footer__h"><i class="i i-envelope" aria-hidden="true"></i>Email</h2>
+<ul>{% for e in site.contact.emails %}<li><a href="mailto:{{ e }}">{{ e }}</a></li>{% endfor %}</ul>
+</div>
+<div class="footer__col">
+<h2 class="footer__h">Social</h2>
+<ul class="footer__social">
+<li><a href="{{ site.author.googlescholar }}" target="_blank" rel="me noopener noreferrer" aria-label="Google Scholar"><i class="i i-graduation-cap" aria-hidden="true"></i></a></li>
+<li><a href="{{ site.author.researchgate }}" target="_blank" rel="me noopener noreferrer" aria-label="ResearchGate"><i class="i i-researchgate" aria-hidden="true"></i></a></li>
+<li><a href="{{ site.author.linkedin }}" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn"><i class="i i-linkedin" aria-hidden="true"></i></a></li>
+<li><a href="{{ site.author.github }}" target="_blank" rel="me noopener noreferrer" aria-label="GitHub"><i class="i i-github" aria-hidden="true"></i></a></li>
+<li><a href="{{ site.author.facebook }}" target="_blank" rel="me noopener noreferrer" aria-label="Facebook"><i class="i i-facebook" aria-hidden="true"></i></a></li>
+</ul>
+</div>
+</div>
+<div class="footer__bottom">
+<p>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}</p>
+<p>Built with <a href="https://jekyllrb.com" target="_blank" rel="noopener noreferrer">Jekyll</a> and <a href="https://github.com/academicpages/academicpages.github.io" target="_blank" rel="noopener noreferrer">AcademicPages</a></p>
+</div>
+</div>
+</footer>

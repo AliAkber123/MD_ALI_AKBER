@@ -1,0 +1,74 @@
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.masthead__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; min-height: var(--mast-h); }
+.masthead__title {
+  margin-right: auto;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.masthead__title:hover { color: var(--link); }
+
+.nav__list { display: flex; gap: 0.25rem; }
+.nav__list a {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-s);
+}
+.nav__list a:hover { background: var(--bg-alt); color: var(--text); }
+.nav__list a.is-active { color: var(--link); font-weight: 600; box-shadow: inset 0 -2px 0 var(--brand); border-radius: var(--radius-s) var(--radius-s) 0 0; }
+
+.nav__toggle, .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-s);
+  color: var(--text);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.nav__toggle:hover, .theme-toggle:hover { background: var(--bg-alt); }
+.nav__toggle { display: none; }
+.theme-toggle .i-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .i-sun { display: inline-block; }
+html[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+
+@media (max-width: 47.99em) {
+  .masthead__inner { flex-wrap: nowrap; position: relative; }
+  .js .nav__toggle { display: inline-flex; }
+  .nav { order: 3; }
+  .theme-toggle { order: 2; }
+  .js .nav__list {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1.25rem 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .js .nav__list.is-open { display: flex; }
+  .js .nav__list a { padding: 0.9rem 0.5rem; border-radius: 0; box-shadow: none; }
+  .js .nav__list a.is-active { box-shadow: inset 3px 0 0 var(--brand); }
+  html:not(.js) .masthead__inner { flex-wrap: wrap; padding-bottom: 0.5rem; }
+  html:not(.js) .nav { order: 4; width: 100%; }
+  html:not(.js) .nav__list { flex-wrap: wrap; }
+}

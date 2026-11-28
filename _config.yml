@@ -1,0 +1,60 @@
+# Site settings ---------------------------------------------------------------
+title: Md. Ali Akber
+tagline: Ph.D. Researcher in Computer Science
+description: >-
+  Ph.D. student and Graduate Research Assistant in Computer Science at Oakland University,
+  researching graph-based and spatiotemporal deep learning.
+url: https://aliakber123.github.io # base hostname and protocol, no trailing slash
+baseurl: "" # leave empty for a user site (username.github.io)
+locale: en-US
+timezone: America/Detroit
+
+# Profile shown in the sidebar and used for SEO -------------------------------
+author:
+  name: Md. Ali Akber
+  avatar: /images/profile.jpg
+  bio: Ph.D. student in Computer Science at Oakland University, working on graph-based and spatiotemporal deep learning, causal inference and responsible AI.
+  location: Michigan, USA
+  employer: Oakland University
+  email: mdaliakber@oakland.edu
+  googlescholar: https://scholar.google.com/citations?user=IKEOFe4AAAAJ&hl=en
+  researchgate: https://www.researchgate.net/profile/Md-Ali-Akber
+  linkedin: https://www.linkedin.com/in/md-ali-akber/
+  github: https://github.com/AliAkber123
+  facebook: https://www.facebook.com/Ali.Rudra.Akber/
+
+# Footer contact block --------------------------------------------------------
+contact:
+  address:
+    - 318 Meadow Brook Rd, Rochester
+    - MI 48309, USA
+  phones:
+    - { label: US, display: "+1 248 639 0529", tel: "+12486390529" }
+    - { label: Bangladesh, display: "+880 1923 130240", tel: "+8801923130240" }
+  emails:
+    - mdaliakber@oakland.edu
+    - aliakberrudra@gmail.com
+
+cv_file: /files/CV_Md_Ali_Akber.pdf
+
+# Build settings --------------------------------------------------------------
+future: true
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+collections:
+  publications:
+    output: false # listed on /publications/, no separate pages
+  portfolio:
+    output: false # listed on /projects/, no separate pages
+include:
+  - _pages
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - vendor
+  - node_modules
+sass:
+  style: compressed

@@ -1,0 +1,21 @@
+---
+layout: single
+title: Teaching
+permalink: /teaching/
+description: Courses taught by Md. Ali Akber as a lecturer at Daffodil International University and Southeast University.
+---
+<p class="lead">Courses I taught as a lecturer in Bangladesh. Select a course to see the topics it covered.</p>
+{% for role in site.data.experience %}{% if role.courses %}
+<section class="role" aria-labelledby="role-{{ role.id }}">
+<h2 id="role-{{ role.id }}"><a href="{{ role.url }}" target="_blank" rel="noopener noreferrer">{{ role.org }}</a></h2>
+<p class="role__line"><strong>{{ role.role }}</strong>, {{ role.department }}</p>
+<p class="role__line muted">{{ role.location }}, {{ role.period }}</p>
+{% if role.summary %}<p>{{ role.summary }}</p>{% endif %}
+<div class="courses">
+{% for c in role.courses %}<details class="course">
+<summary><span class="course__code">{{ c.code }}</span><span class="course__title">{{ c.title | escape }}</span><span class="course__terms">{% for t in c.terms %}<span class="badge">{{ t }}</span>{% endfor %}</span></summary>
+<p class="course__desc">{{ c.description | escape }}</p>
+</details>
+{% endfor %}</div>
+</section>
+{% endif %}{% endfor %}

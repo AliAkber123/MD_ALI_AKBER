@@ -1,0 +1,20 @@
+<aside class="sidebar" aria-label="Profile">
+<div class="sidebar__card">
+<img class="sidebar__avatar" src="{{ site.author.avatar | relative_url }}" alt="Portrait of {{ site.author.name }}" width="320" height="320" fetchpriority="high">
+<div>
+<p class="sidebar__name">{{ site.author.name }}</p>
+<p class="sidebar__bio">{{ site.author.bio }}</p>
+</div>
+</div>
+<button class="btn btn--small sidebar__toggle" id="follow-toggle" type="button" aria-expanded="false" aria-controls="follow-list">Contact and links</button>
+<ul class="sidebar__links" id="follow-list">
+<li class="is-meta"><i class="i i-map-marker-alt" aria-hidden="true"></i>{{ site.author.location }}</li>
+<li class="is-meta"><i class="i i-university" aria-hidden="true"></i>{{ site.author.employer }}</li>
+<li><a href="mailto:{{ site.author.email }}"><i class="i i-envelope" aria-hidden="true"></i>Email</a></li>
+<li><a href="{{ site.author.googlescholar }}" target="_blank" rel="me noopener noreferrer"><i class="i i-graduation-cap" aria-hidden="true"></i>Google Scholar</a></li>
+<li><a href="{{ site.author.researchgate }}" target="_blank" rel="me noopener noreferrer"><i class="i i-researchgate" aria-hidden="true"></i>ResearchGate</a></li>
+<li><a href="{{ site.author.linkedin }}" target="_blank" rel="me noopener noreferrer"><i class="i i-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+<li><a href="{{ site.author.github }}" target="_blank" rel="me noopener noreferrer"><i class="i i-github" aria-hidden="true"></i>GitHub</a></li>
+<li><a href="{{ site.author.facebook }}" target="_blank" rel="me noopener noreferrer"><i class="i i-facebook" aria-hidden="true"></i>Facebook</a></li>
+</ul>
+</aside>

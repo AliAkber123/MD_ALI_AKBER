@@ -1,0 +1,12 @@
+- title: Machine learning and AI
+  items: [PyTorch, TensorFlow, Keras, Hugging Face Transformers, Neural networks, NLP and contextual embeddings, Graph neural networks, Spatio-temporal modeling, Computer vision, GANs, Explainable AI (XAI)]
+- title: Programming languages
+  items: [Python, C and C++, Java, JavaScript, HTML and CSS, MATLAB]
+- title: Data analysis and tools
+  items: [NumPy, Pandas, Matplotlib, Git and GitHub, Google Colab, Jupyter Notebook, LaTeX, NetBeans, CodeBlocks]
+- title: Databases
+  items: [MS SQL, MySQL, Oracle PL/SQL, Firebase]
+- title: Software quality assurance
+  items: ["Test planning, test case creation and execution", "Manual and automated testing (Selenium)", "Defect tracking and reporting with Jira (Agile/Scrum)"]
+- title: Testing tools
+  items: [Jira (test management), Selenium (automation), JMeter (performance), Jenkins (CI/CD), GitHub (version control), Postman (API testing)]

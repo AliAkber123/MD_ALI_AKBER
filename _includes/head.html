@@ -1,0 +1,29 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+{% if page.url == '/' %}{% assign seo_title = site.title | append: ' | ' | append: site.tagline %}{% else %}{% assign seo_title = page.title | append: ' | ' | append: site.title %}{% endif %}
+<title>{{ seo_title | escape }}</title>
+<meta name="description" content="{{ page.description | default: site.description | strip_newlines | escape }}">
+<meta name="author" content="{{ site.author.name }}">
+<meta name="theme-color" content="#2a7589">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ page.description | default: site.description | strip_newlines | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/images/og-image.jpg' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}" sizes="any">
+<link rel="icon" href="{{ '/images/favicon-32x32.png' | relative_url }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+<script src="{{ '/assets/js/theme-init.js' | relative_url }}"></script>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% if page.url == '/' %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ site.url | jsonify }},"image":{{ '/images/profile.jpg' | absolute_url | jsonify }},"jobTitle":"Ph.D. Student and Graduate Research Assistant","affiliation":{"@type":"CollegeOrUniversity","name":"Oakland University","url":"https://www.oakland.edu/"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ahsanullah University of Science and Technology","url":"https://www.aust.edu/"},"sameAs":[{{ site.author.googlescholar | jsonify }},{{ site.author.researchgate | jsonify }},{{ site.author.linkedin | jsonify }},{{ site.author.github | jsonify }}]}
+</script>
+{% endif %}

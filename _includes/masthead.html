@@ -1,0 +1,14 @@
+<header class="masthead">
+<div class="wrap masthead__inner">
+<a class="masthead__title" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title }}</a>
+<nav class="nav" aria-label="Primary">
+<button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><i class="i i-bars" aria-hidden="true"></i></button>
+<ul class="nav__list" id="nav-list">
+{% for link in site.data.navigation %}
+<li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} class="is-active" aria-current="page"{% endif %}>{{ link.title }}</a></li>
+{% endfor %}
+</ul>
+</nav>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><i class="i i-moon" aria-hidden="true"></i><i class="i i-sun" aria-hidden="true"></i></button>
+</div>
+</header>

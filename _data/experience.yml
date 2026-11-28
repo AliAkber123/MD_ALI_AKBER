@@ -1,0 +1,111 @@
+- id: gra
+  role: Graduate Research Assistant
+  org: Oakland University
+  url: https://www.oakland.edu/
+  department: Department of Computer Science and Engineering
+  location: Michigan, USA
+  period: September 2025 – Present
+- id: diu
+  role: Lecturer
+  org: Daffodil International University
+  url: https://daffodilvarsity.edu.bd/
+  department: Department of Software Engineering
+  location: Dhaka, Bangladesh
+  period: February 2024 – July 2025
+  summary: Taught theory classes, conducted lab sessions, invigilated exams and evaluated answer
+    scripts.
+  courses:
+  - code: SE113
+    title: Introduction to Software Engineering
+    terms:
+    - Spring 2024
+    description: Introduced students to the fundamentals of Software Engineering, covering SDLC
+      models (Waterfall, Agile), software requirements specification, use case and UML diagrams,
+      architectural and detailed design, software testing techniques, version control (Git), and
+      basic project planning. Included team-based mini projects to apply engineering principles
+      in real-world scenarios.
+  - code: SE133
+    title: Software Development Capstone Project Lab
+    terms:
+    - Spring 2024
+    - Fall 2024
+    description: Supervised student teams in developing full-cycle software projects using the
+      C programming language. Covered requirement analysis, modular design, implementation, testing,
+      and deployment. Emphasized agile practices, Git-based version control, code documentation,
+      and team collaboration. Projects culminated in live demonstrations and presentations to
+      faculty evaluators.
+  - code: SE132
+    title: Data Structure Lab
+    terms:
+    - Fall 2024
+    description: Hands-on lab focused on implementing core data structures using the C programming
+      language. Topics included arrays, linked lists (singly, doubly, circular), stacks, queues,
+      trees, graphs, and hash tables. Emphasized algorithmic problem solving, time and space complexity
+      analysis, and practical coding through structured lab assignments and mini-projects.
+  - code: SE216
+    title: Object Oriented Programming
+    terms:
+    - Fall 2024
+    - Spring 2025
+    description: Covered fundamental object-oriented programming concepts using Java. Topics included
+      classes and objects, constructors, inheritance, polymorphism, abstraction, encapsulation,
+      exception handling, interfaces, static members, and collections. Included practical coding
+      sessions and assignments to reinforce design principles and reusable software development.
+  - code: SE216
+    title: Object Oriented Programming Lab
+    terms:
+    - Spring 2025
+    description: Practical lab course focused on implementing object-oriented programming principles
+      in Java. Covered classes and objects, constructors and destructors, access modifiers, inheritance,
+      method overloading and overriding, polymorphism, abstraction, interfaces, exception handling,
+      composition, method chaining, and use of collections. Included hands-on assignments and
+      mini-projects simulating real-world scenarios.
+  - code: SE232
+    title: Operating System & System Programming
+    terms:
+    - Summer 2025
+    description: In-depth course combining operating system principles with system-level programming
+      in C and Linux. Covered process scheduling algorithms (FCFS, SJF, Round Robin, Priority),
+      memory management techniques (paging, segmentation, page replacement algorithms like FIFO,
+      LRU), deadlock handling (detection, prevention, avoidance), file system architecture, system
+      calls, shell programming, process synchronization (semaphores, mutex), and inter-process
+      communication (pipes, shared memory, message queues). Included practical system-level coding
+      and OS simulation exercises.
+  - code: SE233
+    title: Operating System & System Programming Lab
+    terms:
+    - Summer 2025
+    description: Practical lab conducted in Ubuntu Linux environment, focused on system-level
+      programming and core operating system concepts using C. Lab exercises included implementation
+      of CPU scheduling algorithms (FCFS, SJF, Round Robin), memory management techniques (paging,
+      segmentation, page replacement), process synchronization using semaphores and mutexes, and
+      inter-process communication through pipes, shared memory, and message queues. Emphasized
+      hands-on exploration of OS internals and simulation of real-world system behaviors.
+- id: seu
+  role: Lecturer (Part-time)
+  org: Southeast University
+  url: https://seu.edu.bd/
+  department: Department of Computer Science and Engineering
+  location: Dhaka, Bangladesh
+  period: February 2025 – July 2025
+  summary: Taught theory classes, conducted lab sessions, invigilated exams and evaluated answer
+    scripts.
+  courses:
+  - code: CSE282
+    title: Introduction to Programming Language II (Java Lab)
+    terms:
+    - Spring 2025
+    description: Introductory lab course on Java programming with a focus on object-oriented principles.
+      Topics included data types, operators, control flow, arrays, methods, class and object creation,
+      constructors, method overloading, inheritance, encapsulation, polymorphism, abstraction,
+      and basic exception handling. Students practiced solving real-world problems using Java
+      and reinforced core OOP concepts through lab-based tasks and assignments.
+  - code: BPH118
+    title: Fundamentals of Computer
+    terms:
+    - Spring 2025
+    description: Introductory course designed to provide foundational knowledge of computer systems
+      and applications. Topics included computer hardware and software components, number systems
+      and binary arithmetic, operating systems, memory and storage, input/output devices, computer
+      networks, internet basics, and an introduction to programming and problem solving. Included
+      practical sessions on basic computing, file management, and MS Office tools.

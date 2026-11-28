@@ -1,0 +1,32 @@
+---
+layout: single
+title: About me
+permalink: /
+---
+<div class="prose">
+<p>I am Md. Ali Akber, a Ph.D. student in Computer Science at <a href="https://www.oakland.edu/">Oakland University</a>, where I work as a Graduate Research Assistant. My doctoral research explores graph-based and spatiotemporal deep learning methods, with growing interests in causal inference, interventions, and responsible AI systems for complex real-world applications.</p>
+<p>Before starting my doctoral studies, I completed my B.Sc. in Computer Science and Engineering from <a href="https://www.aust.edu/">Ahsanullah University of Science and Technology</a> and worked as a Lecturer at <a href="https://daffodilvarsity.edu.bd/">Daffodil International University</a> and <a href="https://seu.edu.bd/">Southeast University</a>, where I developed a strong interest in teaching, research, and mentoring students. These experiences helped shape my goal of becoming a researcher and educator who can contribute meaningfully to both academia and society.</p>
+<p>As a researcher, I am motivated by problems that connect theoretical ideas with practical impact. I am particularly interested in building AI systems that are not only accurate but also interpretable, reliable, and useful for real-world decision-making. I also value continuous learning, academic integrity, collaboration, and ethical research practice.</p>
+<p>Currently, I am actively engaged in research projects related to graph-based deep learning, spatiotemporal data analysis, and causal reasoning. More details about my research, publications, and selected projects can be found on the <a href="{{ '/publications/' | relative_url }}">publications</a> and <a href="{{ '/projects/' | relative_url }}">projects</a> pages of this website.</p>
+</div>
+<p class="actions">
+<a class="btn btn--primary" href="{{ site.cv_file | relative_url }}" download><i class="i i-download" aria-hidden="true"></i>Download CV</a>
+<a class="btn" href="{{ '/publications/' | relative_url }}">View publications</a>
+<a class="btn" href="mailto:{{ site.author.email }}"><i class="i i-envelope" aria-hidden="true"></i>Get in touch</a>
+</p>
+
+<h2>Research interests</h2>
+<ul class="chips">
+{% for interest in site.data.interests %}<li>{{ interest }}</li>
+{% endfor %}</ul>
+
+<h2>Recent updates</h2>
+<ol class="updates">
+{% for u in site.data.highlights %}<li><span class="updates__year">{{ u.year }}</span><span>{{ u.text }} <a class="updates__more" href="{{ u.url | relative_url }}">{{ u.more }}</a></span></li>
+{% endfor %}</ol>
+
+<h2>Education</h2>
+<ul class="plain-list">
+{% for e in site.data.education %}<li><strong>{{ e.degree }}</strong><br><span class="muted">{{ e.school | escape }}, {{ e.period }}</span></li>
+{% endfor %}</ul>
+<p>Thesis details, work experience, skills and peer-review service are on the <a href="{{ '/cv/' | relative_url }}">CV page</a>.</p>

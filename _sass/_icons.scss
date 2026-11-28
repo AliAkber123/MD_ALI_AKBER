@@ -1,0 +1,21 @@
+/* Icon font: Font Awesome Free (icons CC BY 4.0, font SIL OFL 1.1), subset to the glyphs used on this site */
+@font-face{font-family:"FAS";font-style:normal;font-weight:900;font-display:swap;src:url("../webfonts/fa-solid.woff") format("woff")}
+@font-face{font-family:"FAB";font-style:normal;font-weight:400;font-display:swap;src:url("../webfonts/fa-brands.woff") format("woff")}
+.i{display:inline-block;width:1.25em;text-align:center;line-height:1;flex:none}
+.i::before{font-style:normal;font-variant:normal;text-rendering:auto;-webkit-font-smoothing:antialiased}
+.i-award::before{content:"\f559";font-family:"FAS";font-weight:900}
+.i-bars::before{content:"\f0c9";font-family:"FAS";font-weight:900}
+.i-download::before{content:"\f019";font-family:"FAS";font-weight:900}
+.i-envelope::before{content:"\f0e0";font-family:"FAS";font-weight:900}
+.i-external-link-alt::before{content:"\f35d";font-family:"FAS";font-weight:900}
+.i-file-pdf::before{content:"\f1c1";font-family:"FAS";font-weight:900}
+.i-graduation-cap::before{content:"\f19d";font-family:"FAS";font-weight:900}
+.i-map-marker-alt::before{content:"\f3c5";font-family:"FAS";font-weight:900}
+.i-moon::before{content:"\f186";font-family:"FAS";font-weight:900}
+.i-phone::before{content:"\f095";font-family:"FAS";font-weight:900}
+.i-sun::before{content:"\f185";font-family:"FAS";font-weight:900}
+.i-university::before{content:"\f19c";font-family:"FAS";font-weight:900}
+.i-github::before{content:"\f09b";font-family:"FAB";font-weight:400}
+.i-linkedin::before{content:"\f08c";font-family:"FAB";font-weight:400}
+.i-facebook::before{content:"\f09a";font-family:"FAB";font-weight:400}
+.i-researchgate::before{content:"\f4f8";font-family:"FAB";font-weight:400}

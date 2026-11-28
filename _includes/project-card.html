@@ -1,0 +1,10 @@
+<article class="card project{% if item.wide %} project--wide{% endif %}">
+{% if item.images %}<div class="project__media"{% if item.images[1] %} data-rotator{% endif %}>{% for img in item.images %}<img src="{{ img.src | relative_url }}" alt="{{ img.alt | escape }}" width="960" height="437" loading="lazy" decoding="async">{% endfor %}</div>{% endif %}
+<div class="project__body">
+<h3 class="project__title">{{ item.title | escape }}</h3>
+{% if item.year %}<p class="project__year">{{ item.year }}</p>{% endif %}
+<div class="project__text">{{ item.content | markdownify }}</div>
+<ul class="chips chips--small" aria-label="Technologies">{% for t in item.tags %}<li>{{ t | escape }}</li>{% endfor %}</ul>
+<p class="project__links"><a class="btn btn--small" href="{{ item.repo }}" target="_blank" rel="noopener noreferrer"><i class="i i-github" aria-hidden="true"></i>View on GitHub</a>{% if item.report %}<a class="btn btn--small" href="{{ item.report }}" target="_blank" rel="noopener noreferrer"><i class="i i-file-pdf" aria-hidden="true"></i>Project report</a>{% endif %}</p>
+</div>
+</article>

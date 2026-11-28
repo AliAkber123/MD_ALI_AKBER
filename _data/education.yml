@@ -1,0 +1,26 @@
+- degree: Doctor of Philosophy (Ph.D.) in Computer Science
+  school: Oakland University
+  url: https://www.oakland.edu/
+  location: Michigan, USA
+  period: 2025 – Present
+- degree: Bachelor of Science in Computer Science and Engineering
+  school: Ahsanullah University of Science and Technology (AUST)
+  url: https://www.aust.edu/
+  location: Dhaka, Bangladesh
+  period: 2019 – 2023
+  thesis: "Personality and Emotion – A Comprehensive Analysis Using Contextual Text Embeddings (SBERT)"
+  supervisor: Ms. Raqeebir Rab
+  supervisor_url: https://scholar.google.com/citations?user=AplJ6OAAAAAJ&hl=en
+  supervisor_title: Assistant Professor, Department of CSE, AUST
+- degree: Higher Secondary School Certificate
+  school: President Prof. Dr. Iajuddin Ahmed Residential Model School & College
+  url: http://www.ppimsc.edu.bd/
+  location: Munshiganj, Bangladesh
+  period: 2016 – 2018
+  details: ["Group: Science", "Board: Dhaka Board"]
+- degree: Secondary School Certificate
+  school: President Prof. Dr. Iajuddin Ahmed Residential Model School & College
+  url: http://www.ppimsc.edu.bd/
+  location: Munshiganj, Bangladesh
+  period: 2015 – 2016
+  details: ["Group: Science", "Board: Dhaka Board"]

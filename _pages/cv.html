@@ -1,0 +1,52 @@
+---
+layout: single
+title: CV
+permalink: /cv/
+description: Education, experience, skills and peer-review service of Md. Ali Akber, with a downloadable PDF CV.
+---
+<p class="actions actions--first">
+<a class="btn btn--primary" href="{{ site.cv_file | relative_url }}" download><i class="i i-download" aria-hidden="true"></i>Download CV (PDF)</a>
+<a class="btn" href="{{ site.cv_file | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="i i-file-pdf" aria-hidden="true"></i>Open in a new tab</a>
+</p>
+
+<h2 id="education">Education</h2>
+<ol class="entries">
+{% for e in site.data.education %}<li class="entry">
+<div class="entry__when">{{ e.period }}</div>
+<div>
+<h3 class="entry__title">{{ e.degree }}</h3>
+<p class="entry__org"><a href="{{ e.url }}" target="_blank" rel="noopener noreferrer">{{ e.school | escape }}</a>, {{ e.location }}</p>
+{% if e.thesis %}<p><strong>Thesis:</strong> {{ e.thesis }}</p>{% endif %}
+{% if e.supervisor %}<p><strong>Supervisor:</strong> <a href="{{ e.supervisor_url }}" target="_blank" rel="noopener noreferrer">{{ e.supervisor }}</a>, {{ e.supervisor_title }}</p>{% endif %}
+{% if e.details %}<p class="muted">{% for d in e.details %}{{ d }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>{% endif %}
+</div>
+</li>
+{% endfor %}</ol>
+
+<h2 id="experience">Experience</h2>
+<ol class="entries">
+{% for r in site.data.experience %}<li class="entry">
+<div class="entry__when">{{ r.period }}</div>
+<div>
+<h3 class="entry__title">{{ r.role }}</h3>
+<p class="entry__org">{{ r.department }}, <a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.org }}</a>, {{ r.location }}</p>
+{% if r.summary %}<p>{{ r.summary }} <a href="{{ '/teaching/' | relative_url }}">See the courses</a>.</p>{% endif %}
+</div>
+</li>
+{% endfor %}</ol>
+
+<h2 id="skills">Skills</h2>
+<dl class="skills">
+{% for group in site.data.skills %}<div class="skills__group">
+<dt>{{ group.title }}</dt>
+<dd><ul class="chips chips--small">{% for s in group.items %}<li>{{ s }}</li>{% endfor %}</ul></dd>
+</div>
+{% endfor %}</dl>
+
+<h2 id="service">Peer review</h2>
+<ul class="stack stack--tight">
+{% for s in site.data.service %}<li class="card service">
+<p class="service__title"><strong>{{ s.role }}</strong>, {{ s.venue | escape }}</p>
+<p class="muted">{{ s.note }}. <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.link_label }}</a></p>
+</li>
+{% endfor %}</ul>

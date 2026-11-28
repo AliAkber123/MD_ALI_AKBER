@@ -1,0 +1,8 @@
+@media print {
+  .masthead, .sidebar, .skip-link, .actions, .footer__social, .theme-toggle { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .footer { background: none; border: 0; }
+  body { color: #000; }
+  a { color: inherit; text-decoration: none; }
+  .pub, .project, .service { break-inside: avoid; }
+}

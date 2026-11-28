@@ -1,0 +1,15 @@
+---
+layout: single
+title: Projects
+permalink: /projects/
+description: Graduate and undergraduate projects by Md. Ali Akber, from an accessible STEM learning platform to machine learning, Android, web and database systems.
+---
+{% assign projects = site.portfolio | sort: 'order' %}
+<h2 id="graduate">Graduate project</h2>
+<div class="grid">
+{% for item in projects %}{% if item.group == 'graduate' %}{% include project-card.html %}{% endif %}{% endfor %}</div>
+
+<h2 id="undergraduate">Undergraduate course projects <span class="muted">(2019–2023)</span></h2>
+<div class="grid">
+{% for item in projects %}{% if item.group == 'undergraduate' %}{% include project-card.html %}
+{% endif %}{% endfor %}</div>
