@@ -26,6 +26,7 @@
 .map-banner { margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; }
 .map-banner__stage {
   --sheet-inset: clamp(0.625rem, 1.5vw, 1.125rem);
+  --fold-bleed: clamp(0.375rem, 1.5vw, 1.125rem);
   position: relative;
   padding: var(--sheet-inset);
   background: var(--bg-alt);
@@ -38,13 +39,14 @@
 }
 .map-banner__stage canvas {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 18%));
+  inset: calc(-1 * var(--fold-bleed));
+  width: calc(100% + 2 * var(--fold-bleed));
+  height: calc(100% + 2 * var(--fold-bleed));
   pointer-events: none;
 }
-.map-banner__stage.is-folding { cursor: grabbing; }
+.map-banner__stage canvas[hidden] { display: block; visibility: hidden; }
+.map-banner__stage.is-interactive { cursor: grab; touch-action: pan-y; }
+.map-banner__stage.is-grabbing { cursor: grabbing; }
 .map-banner__stage.is-folding img { opacity: 0; }
 .map-banner__corner {
   position: absolute;
@@ -53,7 +55,7 @@
   padding: 0;
   background: transparent;
   border: 0;
-  color: #34594d;
+  color: #eef2f4;
   cursor: grab;
   touch-action: none;
 }
@@ -64,10 +66,11 @@
   height: 13px;
   border-top: 2px solid currentColor;
   border-left: 2px solid currentColor;
+  filter: drop-shadow(0 1px 2px #000);
   opacity: 0.64;
 }
 .map-banner__corner:hover::after, .map-banner__corner:focus-visible::after { opacity: 1; }
-.map-banner__stage.is-folding .map-banner__corner { cursor: grabbing; }
+.map-banner__stage.is-grabbing .map-banner__corner { cursor: grabbing; }
 .map-banner__stage.is-folding .map-banner__corner:not(:focus-visible)::after { opacity: 0; }
 .map-banner__corner[data-corner^="top"] { top: var(--sheet-inset); }
 .map-banner__corner[data-corner^="bottom"] { bottom: var(--sheet-inset); }
