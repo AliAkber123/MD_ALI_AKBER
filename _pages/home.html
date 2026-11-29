@@ -10,11 +10,20 @@ wide_layout: true
 <p>As a researcher, I am motivated by problems that connect theoretical ideas with practical impact. I am particularly interested in building AI systems that are not only accurate but also interpretable, reliable, and useful for real-world decision-making. I also value continuous learning, academic integrity, collaboration, and ethical research practice.</p>
 <p>Currently, I am actively engaged in research projects related to graph-based deep learning, spatiotemporal data analysis, and causal reasoning. More details about my research, publications, and selected projects can be found on the <a href="{{ '/publications/' | relative_url }}">publications</a> and <a href="{{ '/projects/' | relative_url }}">projects</a> pages of this website.</p>
 </div>
-<p class="actions">
+<div class="actions">
 <a class="btn btn--primary" href="{{ site.cv_file | relative_url }}" download><i class="i i-download" aria-hidden="true"></i>Download CV</a>
 <a class="btn" href="{{ '/publications/' | relative_url }}">View publications</a>
-<a class="btn" href="mailto:{{ site.author.email }}"><i class="i i-envelope" aria-hidden="true"></i>Get in touch</a>
-</p>
+<details class="contact-menu" id="contact-menu">
+<summary class="btn btn--primary"><i class="i i-envelope" aria-hidden="true"></i>Say hello</summary>
+<div class="contact-menu__panel">
+<a href="mailto:{{ site.author.email | escape }}">Open email app</a>
+<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ site.author.email | url_encode }}" target="_blank" rel="noopener noreferrer">Gmail</a>
+<button type="button" hidden>Copy address</button>
+<p class="contact-menu__status" role="status"></p>
+<input class="contact-menu__address" type="text" aria-label="Email address" value="{{ site.author.email | escape }}" readonly>
+</div>
+</details>
+</div>
 
 <h2>Research interests</h2>
 <ul class="chips">

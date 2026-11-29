@@ -37,6 +37,66 @@
     menu.list.addEventListener('click', function (e) { if (e.target.closest('a')) menu.close(); });
   }
 
+  var contactMenu = doc.getElementById('contact-menu');
+  if (contactMenu) {
+    var contactToggle = contactMenu.querySelector('summary');
+    var contactPanel = contactMenu.querySelector('.contact-menu__panel');
+    var copyButton = contactMenu.querySelector('button');
+    var emailAddress = contactMenu.querySelector('input');
+    var copyStatus = contactMenu.querySelector('[role="status"]');
+    var masthead = doc.querySelector('.masthead');
+    copyButton.hidden = false;
+    emailAddress.hidden = true;
+
+    function placeContactPanel() {
+      contactMenu.classList.remove('contact-menu--below');
+      var visibleTop = masthead ? masthead.getBoundingClientRect().bottom : 0;
+      if (contactPanel.getBoundingClientRect().top < visibleTop) contactMenu.classList.add('contact-menu--below');
+    }
+
+    function closeContactMenu() {
+      contactMenu.open = false;
+      contactToggle.focus();
+    }
+
+    doc.addEventListener('click', function (e) {
+      if (contactMenu.open && !contactMenu.contains(e.target)) contactMenu.open = false;
+    });
+    contactMenu.addEventListener('keydown', function (e) {
+      if (contactMenu.open && e.key === 'Escape') closeContactMenu();
+    });
+    contactMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeContactMenu);
+    });
+    contactMenu.addEventListener('toggle', function () {
+      if (contactMenu.open) {
+        placeContactPanel();
+        return;
+      }
+      copyStatus.textContent = '';
+      emailAddress.hidden = true;
+    });
+
+    copyButton.addEventListener('click', async function () {
+      copyStatus.textContent = '';
+      try {
+        await navigator.clipboard.writeText(emailAddress.value);
+        if (contactMenu.open) {
+          emailAddress.hidden = true;
+          copyStatus.textContent = 'Email address copied.';
+          placeContactPanel();
+        }
+      } catch (error) {
+        if (!contactMenu.open) return;
+        copyStatus.textContent = 'Copy the selected email address.';
+        emailAddress.hidden = false;
+        placeContactPanel();
+        emailAddress.focus();
+        emailAddress.select();
+      }
+    });
+  }
+
   // Project cards with two images: cross-fade slowly, pause on hover/focus, skip for reduced motion
   if (!reduceMotion) {
     doc.querySelectorAll('[data-rotator]').forEach(function (box) {
