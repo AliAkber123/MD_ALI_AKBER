@@ -80,7 +80,6 @@
 .map-banner__corner[data-corner="top-right"]::after { top: 6px; right: 6px; transform: rotate(90deg); }
 .map-banner__corner[data-corner="bottom-left"]::after { bottom: 6px; left: 6px; transform: rotate(-90deg); }
 .map-banner__corner[data-corner="bottom-right"]::after { bottom: 6px; right: 6px; transform: rotate(180deg); }
-.map-banner__hint { margin-top: 0.45rem; color: var(--muted); font-size: 0.875rem; text-align: end; }
 
 .updates li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
 .updates li:last-child { border-bottom: 0; }
