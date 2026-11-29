@@ -8,6 +8,7 @@
   const image = stage.querySelector('img');
   const canvas = stage.querySelector('canvas');
   const corners = Array.from(stage.querySelectorAll('[data-corner]'));
+  const hint = banner.querySelector('figcaption');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const grips = new Map();
   const perspective = 1.32;
@@ -445,6 +446,7 @@
     }
     const available = Boolean(renderer && !contextLost && !motion.matches);
     stage.classList.toggle('is-interactive', available);
+    hint.hidden = !available;
     corners.forEach(corner => { corner.hidden = !available; });
     if (available) intro();
     else reset();
@@ -463,7 +465,7 @@
   }
 
   stage.addEventListener('pointerdown', event => {
-    if (!stage.classList.contains('is-interactive') || event.button !== 0 || !bounds) return;
+    if (hint.hidden || event.button !== 0 || !bounds) return;
     const point = pointAt(event);
     if (!onSheet(point)) return;
     revealStart = demo = lastHover = null;
@@ -475,7 +477,7 @@
   });
 
   stage.addEventListener('pointermove', event => {
-    if (!stage.classList.contains('is-interactive') || !bounds) return;
+    if (hint.hidden || !bounds) return;
     const point = pointAt(event);
     const grip = grips.get(event.pointerId);
     if (grip) {
@@ -509,7 +511,7 @@
   stage.addEventListener('pointerleave', () => { lastHover = null; });
   stage.addEventListener('click', event => {
     const button = event.target.closest('[data-corner]');
-    if (event.detail !== 0 || !button || !stage.classList.contains('is-interactive')) return;
+    if (event.detail !== 0 || !button || hint.hidden) return;
     const x = button.dataset.corner.endsWith('left') ? -0.5 : 0.5;
     const y = (button.dataset.corner.startsWith('top') ? 1 : -1) * sheet.height / 2;
     startDemo(x, y, performance.now());
