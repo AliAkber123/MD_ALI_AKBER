@@ -37,6 +37,17 @@
   box-shadow: 0 0.375rem 1rem rgb(0 0 0 / 15%);
 }
 .contact-menu--below .contact-menu__panel { inset-block: calc(100% + 0.375rem) auto; }
+@supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+  .contact-menu::details-content {
+    transition: content-visibility var(--dropdown-duration) allow-discrete;
+  }
+  .contact-menu__panel {
+    opacity: 0;
+    transition: opacity var(--dropdown-duration) var(--dropdown-easing);
+  }
+  .contact-menu[open] > .contact-menu__panel { opacity: 1; }
+  .contact-menu:not([open]) > .contact-menu__panel { pointer-events: none; interactivity: inert; }
+}
 .contact-menu__panel a { display: block; }
 .contact-menu__panel a, .contact-menu__panel button {
   width: 100%;
@@ -110,10 +121,24 @@
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(-45deg);
-  transition: transform 0.15s;
+  transition: transform var(--dropdown-duration) var(--dropdown-easing);
 }
 .disclosure[open] > summary::before, .course[open] > summary::before { transform: rotate(45deg); }
 .disclosure > summary { padding: 0.35rem 0; color: var(--link); font-weight: 600; }
+.disclosure__content { display: flow-root; min-height: 0; }
+@supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+  :is(.disclosure, .course)::details-content {
+    display: grid;
+    grid-template-rows: minmax(0, 0fr);
+    overflow: clip;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--dropdown-duration) var(--dropdown-easing),
+      opacity var(--dropdown-duration) var(--dropdown-easing),
+      content-visibility var(--dropdown-duration) allow-discrete;
+  }
+  :is(.disclosure, .course)[open]::details-content { grid-template-rows: minmax(0, 1fr); opacity: 1; }
+}
 .disclosure__body { margin-top: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--border); color: var(--text); }
 .disclosure__body p:last-child { margin-bottom: 0; }
 

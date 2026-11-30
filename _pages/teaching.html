@@ -14,7 +14,7 @@ description: Courses taught by Md. Ali Akber as a lecturer at Daffodil Internati
 <div class="courses">
 {% for c in role.courses %}<details class="course">
 <summary><span class="course__code">{{ c.code }}</span><span class="course__title">{{ c.title | escape }}</span><span class="course__terms">{% for t in c.terms %}<span class="badge">{{ t }}</span>{% endfor %}</span></summary>
-<p class="course__desc">{{ c.description | escape }}</p>
+<div class="disclosure__content"><p class="course__desc">{{ c.description | escape }}</p></div>
 </details>
 {% endfor %}</div>
 </section>

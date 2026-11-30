@@ -64,8 +64,18 @@ html[data-theme="dark"] .theme-toggle .i-moon { display: none; }
     padding: 0.5rem 1.25rem 1rem;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
+    opacity: 0;
+    translate: 0 -0.375rem;
+    transition:
+      opacity var(--dropdown-duration) var(--dropdown-easing),
+      translate var(--dropdown-duration) var(--dropdown-easing),
+      display var(--dropdown-duration) allow-discrete;
   }
-  .js .nav__list.is-open { display: flex; }
+  .js .nav__list.is-open { display: flex; opacity: 1; translate: none; }
+  .js .nav__list:not(.is-open) { pointer-events: none; interactivity: inert; }
+  @starting-style {
+    .js .nav__list.is-open { opacity: 0; translate: 0 -0.375rem; }
+  }
   .js .nav__list a { padding: 0.9rem 0.5rem; border-radius: 0; box-shadow: none; }
   .js .nav__list a.is-active { box-shadow: inset 3px 0 0 var(--brand); }
   html:not(.js) .masthead__inner { flex-wrap: wrap; padding-bottom: 0.5rem; }
