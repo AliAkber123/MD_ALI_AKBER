@@ -6,6 +6,6 @@
 <h3 class="pub__title">{{ pub.title | escape }}</h3>
 <p class="pub__venue">{% if pub.venue_url %}<a href="{{ pub.venue_url }}" target="_blank" rel="noopener noreferrer">{{ pub.venue | escape }}</a>{% else %}{{ pub.venue | escape }}{% endif %}</p>
 {% if pub.presentation %}<p class="pub__note"><i class="i i-award" aria-hidden="true"></i>{{ pub.presentation }}</p>{% endif %}
-{% if pub.paperurl %}<p class="pub__links"><a class="btn btn--small" href="{{ pub.paperurl }}" target="_blank" rel="noopener noreferrer"><i class="i i-external-link-alt" aria-hidden="true"></i>Read the paper</a>{% if pub.certificateurl %}<a class="btn btn--small" href="{{ pub.certificateurl }}" target="_blank" rel="noopener noreferrer"><i class="i i-award" aria-hidden="true"></i>Presenting author certificate</a>{% endif %}</p>{% endif %}
+{% if pub.paperurl %}<p class="pub__links"><a class="btn btn--small" href="{{ pub.paperurl }}" target="_blank" rel="noopener noreferrer"><i class="i i-external-link-alt" aria-hidden="true"></i>{{ pub.paper_label | default: 'Read the paper' | escape }}</a>{% if pub.certificateurl %}<a class="btn btn--small" href="{{ pub.certificateurl }}" target="_blank" rel="noopener noreferrer"><i class="i i-award" aria-hidden="true"></i>Presenting author certificate</a>{% endif %}</p>{% endif %}
 {% if pub.type == 'manuscript' %}<div class="pub__desc">{{ pub.content | markdownify }}</div>{% else %}<details class="disclosure"><summary>Abstract</summary><div class="disclosure__body">{{ pub.content | markdownify }}</div></details>{% endif %}
 </li>
